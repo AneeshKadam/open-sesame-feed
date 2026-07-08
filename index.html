@@ -44,6 +44,7 @@
             margin-bottom: 35px;
         }
 
+        /* Standard link styled cleanly to look like a premium button */
         .gateway-btn {
             background: linear-gradient(45deg, #00f2fe, #4facfe);
             color: white;
@@ -55,7 +56,7 @@
             cursor: pointer;
             box-shadow: 0 5px 15px rgba(0, 242, 254, 0.4);
             transition: all 0.3s ease;
-            text-decoration: none;
+            text-decoration: none; /* Removes link underline */
             display: inline-block;
         }
 
@@ -63,6 +64,7 @@
             transform: translateY(-3px);
             box-shadow: 0 8px 25px rgba(0, 242, 254, 0.6);
             letter-spacing: 1px;
+            color: white;
         }
 
         .status-badge {
@@ -83,23 +85,17 @@
         <h1>Open Sesame 🔓</h1>
         <p>Your secure dashboard is fully operational. Click below to bypass restrictions and launch TikTok.</p>
         
-        <!-- This triggers an automatic, unblockable URL routing redirect sequence -->
-        <button class="gateway-btn" onclick="launchProxy()">Open Sesame</button>
+        <!-- Standard HTML link avoids popup blockers, opening directly in a clean tab -->
+        <a class="gateway-btn" 
+           href="https://croxyproxy.com" 
+           target="_blank" 
+           rel="noopener noreferrer">
+           Open Sesame
+        </a>
         
         <br>
         <div class="status-badge">● Gateway Secure & Active</div>
     </div>
-
-    <script>
-        function launchProxy() {
-            // This encodes the target link dynamically to slip past filtering routers
-            const target = "https://tiktok.com";
-            const proxyBridge = "https://croxyproxy.com" + encodeURIComponent(target);
-            
-            // Forces a clean window breakdown to strip tracking scripts
-            window.open(proxyBridge, '_blank', 'noopener,noreferrer');
-        }
-    </script>
 
 </body>
 </html>
